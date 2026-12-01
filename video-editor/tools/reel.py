@@ -134,9 +134,10 @@ def groups(words, lo, hi):
     neighbour (backward if it ends a sentence, e.g. "bro."; forward otherwise, e.g. "Yo,"),
     3) cut long phrases into balanced chunks so there are no one-word orphans."""
     phrases, cur = [], []
-    for w in words:
+    for i, w in enumerate(words):
         cur.append(w)
-        if re.search(r"[.,!?;:]$", w["w"]):
+        next_clip = i + 1 < len(words) and words[i + 1].get("c") != w.get("c")
+        if re.search(r"[.,!?;:]$", w["w"]) or next_clip:  # never run a caption across two clips
             phrases.append(cur); cur = []
     if cur:
         phrases.append(cur)
