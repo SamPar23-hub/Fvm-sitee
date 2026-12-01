@@ -98,14 +98,15 @@ def plan_cuts(words, dur, cut):
 
 
 def remap(words, segs):
-    """Move word times from source time to cut-timeline time."""
+    """Move word times from source time to cut-timeline time.
+    segs are (clip, in, out); words carry their clip index in "c"."""
     out, offset = [], []
     t = 0.0
-    for s, e in segs:
-        offset.append((s, e, t)); t += e - s
+    for c, s, e in segs:
+        offset.append((c, s, e, t)); t += e - s
     for w in words:
-        for s, e, o in offset:
-            if s <= w["s"] < e:
+        for c, s, e, o in offset:
+            if c == w.get("c", 0) and s <= w["s"] < e:
                 out.append({**w, "s": o + w["s"] - s, "e": o + min(w["e"], e) - s}); break
     return out, t
 
@@ -248,32 +249,44 @@ def wrap(ws, n):
 
 
 # ---------------------------------------------------------------- render
-def render(src, info, segs, preset, ass_path, out, work):
+def render(srcs, segs, preset, ass_path, out, work, sfx=None):
     W, H = 1080, 1920
     v = preset["video"]
     punch = v.get("punch_in", [1.0])
     grade = preset["grade"]["ffmpeg"]
     a = preset["audio"]
     parts, n = [], len(segs)
-    for i, (s, e) in enumerate(segs):
+    for i, (c, s, e) in enumerate(segs):
         z = punch[i % len(punch)]
         parts.append(
-            f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,"
+            f"[{c}:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,"
             f"scale={W}*{z}:{H}*{z}:force_original_aspect_ratio=increase,"
             f"crop={W}:{H}:(iw-{W})/2:(ih-{H})*{v.get('crop_y', 0.35)},setsar=1,fps={v.get('fps', 30)}[v{i}];"
-            f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,"
+            f"[{c}:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
             f"afade=t=in:d=0.01,afade=t=out:st={max(0, e - s - 0.012):.3f}:d=0.012[a{i}];")
     concat = "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac];"
-    fontsdir = str(FONTS)
     post = f",{v['post']}" if v.get("post") else ""  # e.g. letterbox bars for style D
-    vchain = f"[vc]{grade}{post},ass={ass_path.name}:fontsdir={fontsdir},format=yuv420p[vo];"
-    achain = f"[ac]{a['chain']}[ao]"
+    vchain = f"[vc]{grade}{post},ass={ass_path.name}:fontsdir={FONTS},format=yuv420p[vo];"
+    inputs = []
+    for p in srcs:
+        inputs += ["-i", str(p)]
+    if sfx:  # [(time_sec, wav_path, gain_db)] mixed under the voice
+        achain = f"[ac]{a['chain']}[vox];"
+        mix = ["[vox]"]
+        for k, (t, wav, gain) in enumerate(sfx):
+            idx = len(srcs) + k
+            inputs += ["-i", str(wav)]
+            ms = int(max(0, t) * 1000)
+            achain += f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain}dB,adelay={ms}|{ms}[s{k}];"
+            mix.append(f"[s{k}]")
+        achain += "".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[ao]"
+    else:
+        achain = f"[ac]{a['chain']}[ao]"
     fc = "".join(parts) + concat + vchain + achain
-    tmp = work / "pre_loudnorm.mp4"
-    sh(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]",
+    tmp = work / "pre_loudnorm.mov"
+    sh(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]",
         "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-c:a", "pcm_s16le",
-        "-movflags", "+faststart", str(tmp.with_suffix(".mov"))], cwd=work)
-    tmp = tmp.with_suffix(".mov")
+        str(tmp)], cwd=work)
     # two-pass loudness to the style's target (reels: -14 LUFS, -1 dBTP)
     L = a["lufs"]
     m = sh(["ffmpeg", "-i", str(tmp), "-af", f"loudnorm=I={L}:TP=-1:LRA=9:print_format=json", "-f", "null", "-"]).stderr
@@ -287,30 +300,62 @@ def render(src, info, segs, preset, ass_path, out, work):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("input")
+    ap.add_argument("inputs", nargs="+", help="one clip, or several clips in order")
     ap.add_argument("--style", required=True, help="A, B, C, D or E")
     ap.add_argument("--title", help="hook title shown at the top (styles A and E)")
+    ap.add_argument("--plan", help='JSON list of takes to keep: [{"clip": 1, "in": 0.0, "out": 4.2}, ...] '
+                                   "(clip is 1-based, times in that clip's seconds). Default: all of every clip.")
+    ap.add_argument("--sfx", action="store_true", help="soft whoosh on each clip change (style B: optional)")
+    ap.add_argument("--name", help="output name (default: first clip's name)")
     ap.add_argument("--model", default="large-v3")
     ap.add_argument("--out", help="output folder (default: work/<name>)")
     args = ap.parse_args()
 
-    src = Path(args.input).resolve()
+    srcs = [Path(p).resolve() for p in args.inputs]
     preset = json.loads((ROOT / "presets" / f"style-{args.style.lower()}.json").read_text())
-    work = Path(args.out).resolve() if args.out else ROOT / "work" / src.stem
+    name = args.name or srcs[0].stem
+    work = Path(args.out).resolve() if args.out else ROOT / "work" / name
     work.mkdir(parents=True, exist_ok=True)
-    info = probe(src)
+    infos = [probe(p) for p in srcs]
 
-    words = transcribe(src, work, args.model)
-    segs, kept_words = plan_cuts(words, info["dur"], preset["cut"])
-    (work / "cutlist.json").write_text(json.dumps({"source": str(src), "fps": info["fps"],
-                                                   "segments": [{"in": round(s, 3), "out": round(e, 3)} for s, e in segs]}, indent=1))
-    tw, total = remap(kept_words, segs)
-    title = args.title or (None if not preset["captions"].get("title_style") else None)
+    words = {}
+    for c, p in enumerate(srcs):
+        cw = work / f"words_{c + 1}.json" if len(srcs) > 1 else work / "words.json"
+        sub = work / f"clip{c + 1}"
+        if len(srcs) > 1:
+            sub.mkdir(exist_ok=True)
+            if cw.exists() and not (sub / "words.json").exists():
+                shutil.copy(cw, sub / "words.json")
+        ws = transcribe(p, sub if len(srcs) > 1 else work, args.model)
+        words[c] = [{**w, "c": c} for w in ws]
+
+    plan = json.loads(Path(args.plan).read_text()) if args.plan else \
+        [{"clip": c + 1, "in": 0.0, "out": infos[c]["dur"]} for c in range(len(srcs))]
+    segs, kept = [], []
+    for take in plan:
+        c = take["clip"] - 1
+        inside = [w for w in words[c] if w["s"] >= take["in"] - 0.05 and w["e"] <= take["out"] + 0.05]
+        ss, kw = plan_cuts(inside, infos[c]["dur"], preset["cut"])
+        ss = [(max(s, take["in"]), min(e, take["out"])) for s, e in ss]
+        segs += [(c, s, e) for s, e in ss if e - s > 0.05]
+        kept += kw
+    (work / "cutlist.json").write_text(json.dumps({"sources": [str(p) for p in srcs], "fps": infos[0]["fps"],
+        "segments": [{"clip": c + 1, "in": round(s, 3), "out": round(e, 3)} for c, s, e in segs]}, indent=1))
+    tw, total = remap(kept, segs)
     ass = work / "captions.ass"
-    ass.write_text(build_ass(tw, total, preset["captions"], title))
-    out = work / f"{src.stem}_style{args.style.upper()}.mp4"
-    render(src, info, segs, preset, ass, out, work)
-    print(f"raw {info['dur']:.1f}s -> cut {total:.1f}s in {len(segs)} segments")
+    ass.write_text(build_ass(tw, total, preset["captions"], args.title))
+
+    sfx = None
+    if args.sfx:
+        sfx, t = [], 0.0
+        for i, (c, s, e) in enumerate(segs):
+            if i and c != segs[i - 1][0]:
+                sfx.append((t - 0.25, ROOT / "assets" / "sfx" / "whoosh_soft.wav", -16))
+            t += e - s
+    out = work / f"{name}_style{args.style.upper()}.mp4"
+    render(srcs, segs, preset, ass, out, work, sfx)
+    raw = sum(i["dur"] for i in infos)
+    print(f"raw {raw:.1f}s in {len(srcs)} clip(s) -> cut {total:.1f}s in {len(segs)} segments")
     print(f"done: {out}")
 
 
