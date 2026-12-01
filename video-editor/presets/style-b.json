@@ -1,9 +1,9 @@
 {
   "name": "Raw Selfie",
   "cut": {
-    "max_pause": 0.28,
-    "pad_in": 0.06,
-    "pad_out": 0.12,
+    "max_pause": 0.45,
+    "pad_in": 0.12,
+    "pad_out": 0.25,
     "drop_fillers": true
   },
   "video": {
