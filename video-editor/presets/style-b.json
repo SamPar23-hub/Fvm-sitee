@@ -8,8 +8,7 @@
   },
   "video": {
     "punch_in": [
-      1.0,
-      1.08
+      1.0
     ],
     "crop_y": 0.35,
     "fps": 30
@@ -23,7 +22,7 @@
   },
   "captions": {
     "mode": "chunk",
-    "min_words": 3,
+    "min_words": 2,
     "max_words": 5,
     "pop": false,
     "fade": false,
