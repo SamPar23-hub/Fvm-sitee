@@ -1,0 +1,17 @@
+# Tracy Gibas proposal at shotbyfvm.com/tracy. It is its own Worker, so deploys of the
+# main site cannot remove it. Deploy from this folder with: npx wrangler deploy
+name = "fvm-tracy-proposal"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "shotbyfvm.com/tracy*", zone_name = "shotbyfvm.com" },
+  { pattern = "shotbyfvm.com/Tracy*", zone_name = "shotbyfvm.com" },
+  { pattern = "shotbyfvm.com/TRACY*", zone_name = "shotbyfvm.com" },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
