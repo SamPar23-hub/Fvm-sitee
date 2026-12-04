@@ -160,6 +160,11 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .pay-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 12px 18px; border-radius: 99px; background: var(--cream); color: var(--ink); font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
 .btn:not([href]) { cursor: default; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn, .btn-copy { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background-color .25s ease; }
+  .btn:hover { transform: translateY(-6px); background: #fff8ea; box-shadow: 0 14px 28px rgba(0,0,0,.4); }
+  .btn-copy:hover { transform: translateY(-6px); background: rgba(237,228,211,.12); box-shadow: 0 14px 28px rgba(0,0,0,.4); }
+}
 .btn-copy { font: inherit; font-size: 14px; font-weight: 700; min-height: 56px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--cream); background: none; color: var(--cream); cursor: pointer; white-space: nowrap; }
 .pay-url { grid-column: 1 / -1; font-size: 13px; color: var(--mute-on-ink); overflow-wrap: anywhere; user-select: all; text-align: center; }
 .ready-col { max-width: 600px; margin-inline: auto; }
