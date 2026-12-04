@@ -112,6 +112,12 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .now-card { padding: 20px; }
 .now-card.good { background: var(--cream); color: var(--ink); }
 .now-card.gap { background: var(--ink-2); border: 1px solid var(--rule-ink); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .now-card { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background-color .25s ease, border-color .25s ease; }
+  .now-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.35); }
+  .now-card.good:hover { background: #fff8ea; }
+  .now-card.gap:hover { background: #33312d; border-color: var(--cream); }
+}
 .now-card h4 { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
 .now-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .tools { margin-top: 20px; border-top: 1px solid var(--rule-ink); }
