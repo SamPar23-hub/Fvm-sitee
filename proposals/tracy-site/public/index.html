@@ -78,6 +78,13 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .track-h { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 12px; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tile { color: var(--ink); padding: 14px 14px 16px; min-height: 132px; display: flex; flex-direction: column; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, filter .25s ease; }
+  .tile:hover { transform: translateY(-6px); filter: brightness(1.06); box-shadow: 0 14px 28px rgba(0,0,0,.35); position: relative; z-index: 1; }
+  .paper .tile:hover { box-shadow: 0 14px 28px rgba(31,31,29,.18); }
+  .paper .tile:nth-child(4):hover { filter: brightness(1.25); }
+}
+.best { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 5px 10px; border-radius: 99px; background: var(--ink); color: var(--cream); font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: 0; }
 .tile:nth-child(1) { background: var(--cream); }
 .tile:nth-child(2) { background: var(--tan); }
 .tile:nth-child(3) { background: var(--clay); }
@@ -240,7 +247,7 @@ footer .logo { width: 56px; color: var(--cream); }
     <h2>Two ways to work together</h2>
     <div class="tracks">
       <div>
-        <h3 class="track-h">Option 1: Pay 3 months in advance</h3>
+        <h3 class="track-h">Option 1: Pay 3 months in advance <span class="best">Best value</span></h3>
         <ol class="tiles">
           <li class="tile"><span class="tile-n">1</span><b class="tile-t">Choose your days</b><span class="tile-d">Text me the days that work.</span></li>
           <li class="tile"><span class="tile-n">2</span><b class="tile-t">Pay to book</b><span class="tile-d">Paid in full to confirm. You save $200.</span></li>
