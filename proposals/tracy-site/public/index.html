@@ -251,7 +251,7 @@ footer .logo { width: 56px; color: var(--cream); }
         <ol class="tiles">
           <li class="tile"><span class="tile-n">1</span><b class="tile-t">Choose your days</b><span class="tile-d">Text me the days that work.</span></li>
           <li class="tile"><span class="tile-n">2</span><b class="tile-t">Pay to book</b><span class="tile-d">Paid in full to confirm. You save $200.</span></li>
-          <li class="tile"><span class="tile-n">3</span><b class="tile-t">Shoot + edit</b><span class="tile-d">Back in 3–5 days.</span></li>
+          <li class="tile"><span class="tile-n">3</span><b class="tile-t">Shoot + edit</b><span class="tile-d">2 shoot days a month. Back in 3–5 days.</span></li>
           <li class="tile"><span class="tile-n">4</span><b class="tile-t">Need more?</b><span class="tile-d">20% off extras and listing content.</span></li>
         </ol>
       </div>
@@ -260,7 +260,7 @@ footer .logo { width: 56px; color: var(--cream); }
         <ol class="tiles">
           <li class="tile"><span class="tile-n">1</span><b class="tile-t">Choose the bundle</b><span class="tile-d">5 videos for $599. Paid in full to confirm each month.</span></li>
           <li class="tile"><span class="tile-n">2</span><b class="tile-t">Book your dates</b><span class="tile-d">Text me the days that work.</span></li>
-          <li class="tile"><span class="tile-n">3</span><b class="tile-t">Shoot + edit</b><span class="tile-d">Back in 3–5 days.</span></li>
+          <li class="tile"><span class="tile-n">3</span><b class="tile-t">Shoot + edit</b><span class="tile-d">2 shoot days a month. Back in 3–5 days.</span></li>
           <li class="tile"><span class="tile-n">4</span><b class="tile-t">Need more?</b><span class="tile-d">15% off extras and listing content.</span></li>
         </ol>
       </div>
@@ -320,6 +320,7 @@ footer .logo { width: 56px; color: var(--cream); }
             </div>
             <ul class="incl">
               <li><span>UGC-style videos, talking heads, day in the life / mini vlogs</span><span class="incl-r">5 a month, mixed to fit your month</span></li>
+              <li><span>Shoot days</span><span class="incl-r">2 a month</span></li>
               <li><span>Scripts and content calendar</span><span class="incl-r">Written for you each month</span></li>
               <li><span>Captions and subtitles</span><span class="incl-r">Written for every video</span></li>
               <li><span>Strategy calls</span><span class="incl-r">2 a month, start and end</span></li>
@@ -353,7 +354,7 @@ footer .logo { width: 56px; color: var(--cream); }
   <div class="wrap">
     <h2>Option 2: Month by month</h2>
     <div class="ledger">
-      <div class="lrow"><div><h3>5 videos a month</h3><p>UGC-style, talking heads, day in the life / mini vlogs</p></div><div class="amt">$599</div></div>
+      <div class="lrow"><div><h3>5 videos a month</h3><p>UGC-style, talking heads, day in the life / mini vlogs. 2 shoot days a month</p></div><div class="amt">$599</div></div>
       <div class="lrow"><div><h3>3 months this way</h3><p>15 videos, paid month by month</p></div><div class="amt">$1,797</div></div>
       <div class="lrow sm"><div><h3>Listing photos and video</h3><p>While your plan is active</p></div><div class="amt">15% off</div></div>
       <div class="lrow sm"><div><h3>Your own footage, edited</h3><p>You shoot it, I edit it. Short-form, up to 60 sec, 1 revision</p></div><div class="amt">$10 a video</div></div>
@@ -469,9 +470,9 @@ document.getElementById('book-line').textContent = 'Questions first? Text or cal
 
 const plans = {
   1: { price: '$599', was: 'One month at a time.', save: '', per: 'Paid in full to confirm.',
-       rows: [['UGC-style, talking heads, mini vlogs', 'Your mix'], ['Scripts, content calendar + captions', 'Included'], ['Strategy calls', '2 a month'], ['Your footage, edited', '$10 a short-form video'], ['Listing photos and video', '15% off'], ['Videos', '5']] },
+       rows: [['UGC-style, talking heads, mini vlogs', 'Your mix'], ['Shoot days', '2 a month'], ['Scripts, content calendar + captions', 'Included'], ['Strategy calls', '2 a month'], ['Your footage, edited', '$10 a short-form video'], ['Listing photos and video', '15% off'], ['Videos', '5']] },
   3: { price: '$1,597', was: '$1,797 month by month.', save: 'You save $200.', per: 'About $532 a month. Paid in full to confirm all 3 months.',
-       rows: [['UGC-style, talking heads, mini vlogs', 'Your mix'], ['Scripts, content calendar + captions', 'Included'], ['Strategy calls', '2 a month'], ['Your footage, edited', '$5 a short-form video'], ['Listing photos and video', '20% off'], ['Videos', '15 in all, 5 a month']] }
+       rows: [['UGC-style, talking heads, mini vlogs', 'Your mix'], ['Shoot days', '2 a month'], ['Scripts, content calendar + captions', 'Included'], ['Strategy calls', '2 a month'], ['Your footage, edited', '$5 a short-form video'], ['Listing photos and video', '20% off'], ['Videos', '15 in all, 5 a month']] }
 };
 const tg = document.getElementById('toggle'), out = document.getElementById('offer-out');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
