@@ -1,0 +1,17 @@
+# Denine Jackson proposal at shotbyfvm.com/denine. It is its own Worker, so deploys of the
+# main site cannot remove it. Deploy from this folder with: npx wrangler deploy
+name = "fvm-denine-proposal"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "shotbyfvm.com/denine*", zone_name = "shotbyfvm.com" },
+  { pattern = "shotbyfvm.com/Denine*", zone_name = "shotbyfvm.com" },
+  { pattern = "shotbyfvm.com/DENINE*", zone_name = "shotbyfvm.com" },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
