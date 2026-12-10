@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "instagram-agent-skill": { "source": { "source": "directory", "path": "./skill-packs/instagram-agent-skill" } },
+    "instagram-skills": { "source": { "source": "directory", "path": "./skill-packs/instagram-skills" } },
+    "social-media-skills": { "source": { "source": "directory", "path": "./skill-packs/social-media-skills" } },
+    "social-media-research-skills": { "source": { "source": "directory", "path": "./skill-packs/social-media-research-skills" } }
+  },
+  "enabledPlugins": {
+    "instagram-agent@instagram-agent-skill": true,
+    "instagram-skills@instagram-skills": true,
+    "social-media-skills@social-media-skills": true,
+    "social-media-research-skills@social-media-research-skills": true
+  }
+}
