@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Donald Zappia Proposal</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="5 or 8 videos a month, month by month or 3 months paid in advance. Content built to make the phone ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+/* FVM brand, same build as the Tracy Parke Gibas and Denine Jackson proposals.
+   Bands: hero ink, ways paper, where you are ink, the plan paper, leads ink, pick paper. */
+:root {
+  --ink: #1f1f1d; --ink-2: #2a2926; --cream: #ede4d3; --paper: #f3f2ef;
+  --tan: #d8c7a6; --stone: #b8b0a0; --clay: #c9a98a;
+  --mute-on-ink: #a5a096; --soft-on-ink: #c9c2b4; --mute-on-paper: #64625c; --rule-ink: #3d3b37; --rule-paper: #d3d0c8;
+  --display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: clamp(56px, 10vw, 112px); }
+.band.paper { background: var(--paper); color: var(--ink); }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 6vw, 64px); letter-spacing: -.045em; line-height: .98; margin: 0; text-wrap: balance; }
+h3, h4, p { margin: 0; }
+.lead { font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.35; margin-top: 14px; max-width: 36ch; }
+.paper .lead { color: var(--mute-on-paper); }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.paper :focus-visible { outline-color: var(--ink); }
+[hidden] { display: none !important; }
+html, body { overscroll-behavior-y: none; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* HERO */
+.hero { position: relative; min-height: min(88svh, 820px); display: flex; flex-direction: column; padding-block: 24px 32px; }
+.hero-bg { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; background: var(--ink); }
+.hero-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,31,29,.62) 0%, rgba(31,31,29,.5) 45%, rgba(31,31,29,.88) 100%); transition: opacity 1.4s ease; }
+.wait .hero-bg::after { opacity: 0; }
+.wait .hero > :not(.hero-bg) { opacity: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: relative; }
+.topbar .logo { width: 84px; }
+.logo { display: block; }
+.logo img { display: block; width: 100%; height: auto; }
+.topbar .meta { font-size: 14px; font-weight: 500; color: var(--mute-on-ink); }
+.hero-main { margin-block: auto; padding-block: 44px; position: relative; }
+.prepared { font-size: clamp(17px, 2vw, 22px); font-weight: 500; color: var(--mute-on-ink); margin: 0 0 12px; }
+.name { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 15vw, 180px); letter-spacing: -.06em; line-height: .86; margin: 0; }
+.name .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.name .ch { display: inline-block; }
+.rule { height: 2px; background: var(--cream); margin: 26px 0 20px; transform-origin: left; max-width: 520px; }
+.sub { font-size: clamp(17px, 2vw, 22px); }
+.cue { display: inline-flex; align-items: center; gap: 10px; color: var(--mute-on-ink); font-size: 15px; font-weight: 600; text-decoration: none; position: relative; align-self: flex-start; }
+.cue svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .go .name { animation: zoomin 2.2s cubic-bezier(.2,.7,.2,1) both .15s; transform-origin: left center; }
+  .go .hero-bg video { animation: drift 14s ease-out both; }
+  .go .prepared { animation: fade .8s ease both .1s; }
+  .go .rule { animation: wipe 1s cubic-bezier(.7,0,.2,1) both 1.1s; }
+  .go .sub { animation: up .9s cubic-bezier(.2,.8,.2,1) both 1.4s; }
+  .go .topbar { animation: fade 1s ease both 1.6s; }
+  .go .cue { animation: fade 1s ease both 2s; }
+  .go .cue svg { animation: bob 1.8s ease-in-out infinite 2.6s; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  .swap { transition: opacity .25s ease; }
+}
+@keyframes zoomin { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* WAYS: four option cards */
+.ways { display: grid; gap: 8px; margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
+.way { padding: 20px; color: var(--ink); display: flex; flex-direction: column; min-height: 200px; }
+.way:nth-child(1) { background: var(--tan); }
+.way:nth-child(2) { background: var(--ink); color: var(--cream); }
+.way:nth-child(3) { background: var(--clay); }
+.way:nth-child(4) { background: var(--ink); color: var(--cream); }
+.way-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+.way-p { font-family: var(--display); font-size: clamp(48px, 7vw, 64px); font-weight: 800; letter-spacing: -.06em; line-height: .9; margin-top: auto; padding-top: 24px; font-variant-numeric: tabular-nums; }
+.way-p small { font-size: .34em; letter-spacing: -.02em; }
+.way-s { font-size: 15px; margin-top: 8px; opacity: .8; }
+.way-x { font-size: 15px; font-weight: 700; margin-top: 12px; padding-top: 10px; border-top: 1px solid currentColor; }
+.way-f { font-size: 15px; font-weight: 700; margin-top: 4px; }
+.best { padding: 5px 10px; border-radius: 99px; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .way { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+  .way:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(31,31,29,.22); }
+}
+
+/* WHERE YOU ARE */
+.stats { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stat { border-top: 2px solid var(--cream); padding-top: 12px; }
+.stat b { display: block; font-family: var(--display); font-size: clamp(40px, 6vw, 60px); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; color: var(--soft-on-ink); font-size: 15px; margin-top: 6px; }
+.now { display: grid; gap: 8px; margin-top: 28px; }
+.now-card { padding: 20px; }
+.now-card.good { background: var(--cream); color: var(--ink); }
+.now-card.gap { background: var(--ink-2); border: 1px solid var(--rule-ink); }
+.now-card h4 { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+.now-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+/* THE PLAN */
+.tools { margin-top: 28px; border-top: 2px solid var(--ink); }
+.tool { padding-block: 18px; border-bottom: 1px solid var(--rule-paper); display: grid; gap: 6px; }
+.tool h4 { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.tool-what { color: var(--mute-on-paper); font-size: 15px; }
+.tool-job { font-weight: 700; border-left: 3px solid var(--clay); padding-left: 10px; margin-top: 4px; }
+.tag { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 9px; border-radius: 99px; background: var(--ink); color: var(--cream); font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.incl { list-style: none; margin: 36px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.incl li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-paper); }
+.incl b { font-family: var(--display); font-weight: 800; text-align: right; }
+
+/* LEADS */
+.tiles { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tile { color: var(--ink); padding: 14px 14px 16px; min-height: 140px; display: flex; flex-direction: column; }
+.tile:nth-child(1) { background: var(--cream); }
+.tile:nth-child(2) { background: var(--tan); }
+.tile:nth-child(3) { background: var(--clay); }
+.tile:nth-child(4) { background: var(--stone); }
+.tile-n { font-family: var(--display); font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: auto; }
+.tile-t { font-size: 17px; font-weight: 700; line-height: 1.25; margin-top: 18px; }
+.tile-d { font-size: 14px; line-height: 1.4; margin-top: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile, .now-card { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+  .tile:hover, .now-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.35); }
+}
+.closing { margin-top: 28px; font-family: var(--display); font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; max-width: 32ch; }
+
+/* PICK */
+.ready-top { text-align: center; }
+.toggle { width: min(100%, 460px); display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--rule-paper); border-radius: 28px; padding: 4px; position: relative; margin-top: 14px; }
+.toggle + .toggle { margin-top: 10px; }
+#t-vid { margin-top: 30px; }
+.rec { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 5px 11px; border-radius: 99px; background: var(--ink); color: var(--cream); border: 2px solid var(--paper); font-family: var(--body); font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.toggle button { font: inherit; font-weight: 800; font-size: 18px; min-height: 60px; border: 0; background: none; color: var(--ink); padding: 8px 14px; line-height: 1.25; border-radius: 24px; cursor: pointer; position: relative; z-index: 1; white-space: nowrap; }
+.toggle small { display: block; font-size: 13px; font-weight: 500; margin-top: 1px; opacity: .8; }
+.knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--ink); border-radius: 24px; }
+.toggle[data-on="1"] .knob { transform: translateX(100%); }
+.toggle button[aria-pressed="true"] { color: var(--cream); }
+@media (prefers-reduced-motion: no-preference) { .knob { transition: transform .3s cubic-bezier(.2,.8,.2,1); } }
+.offer { max-width: 600px; margin: 32px auto 0; }
+.gets-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.gets-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-paper); font-size: 17px; }
+.gets-list b { font-family: var(--display); font-weight: 800; text-align: right; white-space: nowrap; flex: none; }
+.gets-list span { flex: 1 1 0; }
+.price-under { text-align: center; margin-top: 28px; }
+.big { font-family: var(--display); font-size: clamp(72px, 11vw, 104px); font-weight: 800; letter-spacing: -.06em; line-height: .9; font-variant-numeric: tabular-nums; }
+.big small { font-size: .3em; letter-spacing: -.02em; }
+.save { margin-top: 14px; font-size: 17px; color: var(--mute-on-paper); }
+.save b { color: var(--ink); }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 24px; padding: 12px 18px; border-radius: 99px; font-family: var(--display); font-size: 19px; font-weight: 800; text-decoration: none; background: var(--ink); color: var(--cream); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+  .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(31,31,29,.25); }
+}
+.book { margin-top: 40px; font-size: 20px; font-weight: 700; text-align: center; }
+.contact { margin-top: 14px; display: flex; justify-content: center; }
+.chip { display: inline-flex; align-items: center; gap: 12px; border-radius: 99px; padding: 8px 8px 8px 18px; font-weight: 700; font-size: 17px; background: var(--ink); color: var(--cream); }
+.chip .val { user-select: all; }
+.chip button { font: inherit; font-size: 13px; font-weight: 700; border: 0; border-radius: 99px; padding: 9px 13px; cursor: pointer; background: var(--cream); color: var(--ink); }
+.fine { margin-top: 18px; font-size: 14px; color: var(--mute-on-paper); text-align: center; }
+footer { padding-block: 28px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--mute-on-ink); font-size: 13px; }
+footer .logo { width: 64px; }
+
+@media (max-width: 520px) { .topbar .logo { width: 68px; } }
+@media (min-width: 700px) {
+  .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .now { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .tile { min-height: 160px; padding: 18px 18px 22px; }
+  .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 28px; align-items: start; }
+  .tool h4 { grid-row: span 2; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap" id="top">
+  <div class="hero-bg" aria-hidden="true"><video id="intro" muted playsinline preload="auto" poster="day2night-end.jpg" src="day2night.mp4"></video></div>
+  <div class="topbar">
+    <a class="logo" href="https://shotbyfvm.com" target="_blank" rel="noopener" aria-label="shotbyfvm website"><img src="fvm-logo-96.png" srcset="fvm-logo-96.png 1x, fvm-logo-192.png 2x" width="117" height="96" alt="Faith Vision Media"></a>
+    <div class="meta">December 10, 2026</div>
+  </div>
+  <div class="hero-main">
+    <p class="prepared">A proposal for</p>
+    <h1 class="name" aria-label="Donald Zappia"><span class="line" data-split>Donald</span><span class="line" data-split>Zappia</span></h1>
+    <div class="rule"></div>
+    <p class="sub">Videos that make the phone ring.</p>
+  </div>
+  <a class="cue" href="#how">See the plan
+    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" stroke="currentColor" stroke-width="2"/></svg>
+  </a>
+</header>
+
+<main>
+<section class="band paper" id="how">
+  <div class="wrap">
+    <h2>A few ways to work together</h2>
+    <div class="ways">
+      <div class="way"><div class="way-h">5 videos, month by month</div><div class="way-p">$599<small>/mo</small></div><p class="way-s">One month at a time.</p><p class="way-x">10% off extra videos and shoots</p><p class="way-f">Your own footage edited, $15 a video</p></div>
+      <div class="way"><div class="way-h">5 videos, 3 months upfront <span class="best">Save $300</span></div><div class="way-p">$1,497</div><p class="way-s">15 videos. About $499 a month.</p><p class="way-x">15% off extra videos and shoots</p><p class="way-f">Your own footage edited, $10 a video</p></div>
+      <div class="way"><div class="way-h">8 videos, month by month</div><div class="way-p">$899<small>/mo</small></div><p class="way-s">One month at a time.</p><p class="way-x">20% off extra videos and shoots</p><p class="way-f">Your own footage edited, $5 a video</p></div>
+      <div class="way"><div class="way-h">8 videos, 3 months upfront <span class="best">Best value</span></div><div class="way-p">$2,197</div><p class="way-s">24 videos. About $732 a month. Save $500.</p><p class="way-x">25% off extra videos and shoots</p><p class="way-f">Your own footage edited, free</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="now">
+  <div class="wrap">
+    <h2>Where you are now</h2>
+    <p class="lead">You're posting. The views just aren't turning into calls.</p>
+    <ul class="stats">
+      <li class="stat"><b>321</b><span>followers</span></li>
+      <li class="stat"><b>64</b><span>views on your latest reel, no likes or comments</span></li>
+      <li class="stat"><b>194</b><span>views on your best talking head</span></li>
+      <li class="stat"><b>0</b><span>leads from recent posts</span></li>
+    </ul>
+    <div class="now">
+      <div class="now-card good">
+        <h4>Working for you</h4>
+        <ul>
+          <li>Your talking heads get the most views and likes</li>
+          <li>Educational topics, like revenue share, land best</li>
+          <li>You're consistent. The habit is already there.</li>
+        </ul>
+      </div>
+      <div class="now-card gap">
+        <h4>Holding you back</h4>
+        <ul>
+          <li>The production of certain videos</li>
+          <li>No clear next step at the end, so viewers scroll on</li>
+          <li>Views are consistently inconsistent: a few hundred on one video, 27 on the next</li>
+          <li>Videos look the same from post to post, so people scroll past</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="plan">
+  <div class="wrap">
+    <h2>The plan</h2>
+    <p class="lead">Clean sound, a fresh look every post, and a reason to call.</p>
+    <div class="tools">
+      <div class="tool"><h4>UGC-style videos</h4><p class="tool-what">Filmed like a phone video, so it feels like a post from a friend, not an ad.</p><p class="tool-job">Gets you seen by new buyers and sellers.</p></div>
+      <div class="tool"><h4>Talking heads</h4><p class="tool-what">You on camera, one buyer or seller question, straight to the point. Scripted with you before we film.</p><p class="tool-job">Builds trust with people about to move.</p></div>
+      <div class="tool"><h4>New build series <span class="tag">Series</span></h4><p class="tool-what">We follow your new build from the ground up, episode by episode.</p><p class="tool-job">Gives buyers a reason to follow along and reach out.</p></div>
+      <div class="tool"><h4>Day in the life</h4><p class="tool-what">Showings, meetings and the neighborhoods you work in.</p><p class="tool-job">Shows people who they'd be working with.</p></div>
+    </div>
+    <ul class="incl">
+      <li><span>Shoot days</span><b>Up to 2 a month</b></li>
+      <li><span>Scripts and content calendar</span><b>Written for you</b></li>
+      <li><span>Captions and subtitles</span><b>Every video</b></li>
+      <li><span>Strategy calls</span><b>Start and end of month</b></li>
+      <li><span>New build series</span><b>Part of your monthly videos</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="leads">
+  <div class="wrap">
+    <h2>How views become leads</h2>
+    <ol class="tiles">
+      <li class="tile"><span class="tile-n">1</span><b class="tile-t">One clear ask</b><span class="tile-d">Every video ends with one next step: call, DM or comment.</span></li>
+      <li class="tile"><span class="tile-n">2</span><b class="tile-t">They reach out</b><span class="tile-d">A buyer or seller starts the conversation.</span></li>
+      <li class="tile"><span class="tile-n">3</span><b class="tile-t">You take the call</b><span class="tile-d">You take it from there.</span></li>
+      <li class="tile"><span class="tile-n">4</span><b class="tile-t">Track it</b><span class="tile-d">Each month we see which videos brought calls and make more of them.</span></li>
+    </ol>
+    <p class="closing">You answer the DMs and take the calls. The videos bring them to you.</p>
+  </div>
+</section>
+
+<section class="band paper" id="price">
+  <div class="wrap">
+    <div class="ready-top">
+      <h2>Pick your option</h2>
+      <div class="toggle" id="t-vid" data-on="0" role="group" aria-label="Videos a month">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" data-v="5" aria-pressed="true">5 videos<small>a month</small></button>
+        <button type="button" data-v="8" aria-pressed="false"><span class="rec">Recommended</span>8 videos<small>a month</small></button>
+      </div>
+      <br>
+      <div class="toggle" id="t-pay" data-on="1" role="group" aria-label="How you pay">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" data-v="1" aria-pressed="false">Monthly<small>month by month</small></button>
+        <button type="button" data-v="3" aria-pressed="true">3 months<small id="t-save">save $300</small></button>
+      </div>
+    </div>
+    <div class="offer swap" id="offer">
+      <ul class="gets-list" id="o-list"></ul>
+      <div class="price-under">
+        <div class="big" id="o-price"></div>
+        <p class="save"><span id="o-was"></span> <b id="o-save"></b></p>
+        <a class="btn" id="o-btn" href="sms:7165606487">Text me to book</a>
+      </div>
+    </div>
+    <p class="book">Questions first? Text or call me.</p>
+    <div class="contact">
+      <span class="chip"><span class="val" id="phone">716-560-6487</span><button type="button" data-copy="phone">Copy</button></span>
+    </div>
+    <p class="fine">Paid in full to confirm. Valid through January 9, 2027.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="https://shotbyfvm.com" target="_blank" rel="noopener" aria-label="shotbyfvm website"><img src="fvm-logo-96.png" srcset="fvm-logo-96.png 1x, fvm-logo-192.png 2x" width="117" height="96" alt="Faith Vision Media" loading="lazy"></a>
+    <span>shotbyfvm, Buffalo NY</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script>
+{
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new window.Lenis({ autoRaf: true, lerp: 0.1, anchors: true, syncTouch: true, syncTouchLerp: 0.075, touchInertiaExponent: 1.7 });
+}
+// Payment links. Paste a Square link for each option; empty opens a text to book.
+const PAY = { '5-1': 'https://square.link/u/xa7iOohb', '5-3': 'https://square.link/u/n4k4on2U', '8-1': 'https://square.link/u/TyQc6Uak', '8-3': 'https://square.link/u/3Yaa5V5o' };
+
+const root = document.documentElement;
+(function intro() {
+  const v = document.getElementById('intro');
+  let done = false;
+  const reveal = () => { if (done) return; done = true; root.classList.remove('wait'); root.classList.add('go'); };
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(); return; }
+  root.classList.add('wait');
+  v.addEventListener('ended', reveal);
+  v.addEventListener('error', reveal);
+  try { const pr = v.play(); if (pr && pr.catch) pr.catch(reveal); } catch (e) { reveal(); }
+  setTimeout(() => { if (v.currentTime === 0) reveal(); }, 2500);
+  setTimeout(reveal, 7000);
+})();
+document.querySelectorAll('[data-split]').forEach(el => {
+  const t = el.textContent; el.textContent = '';
+  for (const c of t) { const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; el.appendChild(s); }
+});
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.copy);
+  const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+  try { navigator.clipboard.writeText(el.textContent).then(done, () => getSelection().selectAllChildren(el)); } catch (e) { getSelection().selectAllChildren(el); }
+}));
+
+const base = [['UGC, talking heads, new build series, day in the life', 'Your mix'], ['Shoot days', '2 a month'], ['Scripts, calendar + captions', 'Included'], ['Strategy calls', '2 a month']];
+const plans = {
+  '5-1': { price: '$599<small>/mo</small>', was: '$1,797 over 3 months.', save: '', btn: 'Book 5 videos, month by month', rows: [['Videos', '5 a month'], ...base.map(r => r[0] === 'Shoot days' ? ['Shoot days', '1 a month'] : r), ['Your own footage, edited', '$15 a video'], ['Extra videos and shoots', '10% off']] },
+  '5-3': { price: '$1,497', was: 'About $499 a month.', save: 'You save $300.', btn: 'Book 5 videos, 3 months', rows: [['Videos', '15 in all, 5 a month'], ...base.map(r => r[0] === 'Shoot days' ? ['Shoot days', '1 a month'] : r), ['Your own footage, edited', '$10 a video'], ['Extra videos and shoots', '15% off']] },
+  '8-1': { price: '$899<small>/mo</small>', was: '$2,697 over 3 months.', save: '', btn: 'Book 8 videos, month by month', rows: [['Videos', '8 a month'], ...base, ['Your own footage, edited', '$5 a video'], ['Extra videos and shoots', '20% off']] },
+  '8-3': { price: '$2,197', was: 'About $732 a month.', save: 'You save $500.', btn: 'Book 8 videos, 3 months', rows: [['Videos', '24 in all, 8 a month'], ...base, ['Your own footage, edited', 'Free'], ['Extra videos and shoots', '25% off']] }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tv = document.getElementById('t-vid'), tp = document.getElementById('t-pay'), out = document.getElementById('offer');
+let vid = '5', pay = '3';
+function render(animate) {
+  const key = vid + '-' + pay, p = plans[key];
+  [[tv, vid], [tp, pay]].forEach(([t, val]) => {
+    const bs = [...t.querySelectorAll('button')];
+    bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
+    t.dataset.on = bs.findIndex(b => b.dataset.v === val);
+  });
+  document.getElementById('t-save').textContent = vid === '5' ? 'save $300' : 'save $500';
+  const apply = () => {
+    document.getElementById('o-price').innerHTML = p.price;
+    document.getElementById('o-was').textContent = p.was;
+    document.getElementById('o-save').textContent = p.save;
+    document.getElementById('o-list').innerHTML = p.rows.map(r => `<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join('');
+    const b = document.getElementById('o-btn');
+    if (PAY[key]) { b.href = PAY[key]; b.target = '_blank'; b.rel = 'noopener'; b.textContent = p.btn.replace('Book', 'Pay for'); }
+    else { b.href = 'sms:7165606487'; b.removeAttribute('target'); b.textContent = p.btn; }
+    out.style.opacity = 1;
+  };
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) { out.style.opacity = 0; setTimeout(apply, 180); } else apply();
+}
+tv.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { vid = b.dataset.v; render(true); }));
+tp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { pay = b.dataset.v; render(true); }));
+render(false);
+}
+</script>
+</body></html>

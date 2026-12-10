@@ -10,6 +10,8 @@ export default {
     if (p === "/" || p === "/index.html") return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", ...H } });
     // Pricing page at /rates: standalone, not linked from the main site and not indexed. Share the link directly.
     if (p === "/rates" || p === "/rates/") return new Response(PRICING, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, max-age=300", "x-robots-tag": "noindex, nofollow", ...H } });
+    // Proposal pages live in public/<name>/ and are served as static files. Send any other capitalization (/Donald) to the real path.
+    if (p.toLowerCase() === "/donald" || p.toLowerCase() === "/donald/") return Response.redirect(new URL("/donald/", req.url).toString(), 301);
     if (p === "/favicon.svg") return new Response(ICON, { headers: { "content-type": "image/svg+xml", ...H } });
     if (p === "/robots.txt") return new Response("User-agent: *\nAllow: /\n", { headers: { "content-type": "text/plain", ...H } });
     return Response.redirect(new URL("/", req.url).toString(), 302);
